@@ -1,4 +1,4 @@
-# Ducky Translator
+# Ducky Translator - Wordpress Plugin
 
 A powerful WordPress plugin that provides real-time translation of your website content using the DeepL API. Translate your entire website into multiple languages with ease.
 
