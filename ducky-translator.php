@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Ducky Translator
- * Plugin URI: https://github.com/duckyname
+ * Plugin URI: https://github.com/duckyname/ducky-translator
  * Description: Let Ducky handle your translations! A fun and efficient plugin that turns your WordPress site into a multilingual experience.
  * Version: 1.0.0
  * Author: Duckname
