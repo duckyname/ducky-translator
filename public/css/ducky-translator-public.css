@@ -1,0 +1,243 @@
+/**
+ * Public styles for Ducky Translator
+ *
+ * @package    Ducky_Translator
+ * @subpackage Ducky_Translator/public/css
+ */
+
+/* Language Selector Container - Fixed Bottom Left */
+#ducky-translator-selector {
+	position: fixed;
+	bottom: 20px;
+	left: 20px;
+	z-index: 9999;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+/* Current Language Button */
+.ducky-translator-current {
+	position: relative;
+}
+
+.ducky-translator-toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 15px;
+	background: #ffffff;
+	border: 2px solid #2271b1;
+	border-radius: 6px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+	cursor: pointer;
+	transition: all 0.3s ease;
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: 500;
+	min-width: 120px;
+	justify-content: space-between;
+}
+
+.ducky-translator-toggle:hover {
+	background: #f0f6fc;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+	transform: translateY(-2px);
+}
+
+.ducky-translator-toggle:active {
+	transform: translateY(0);
+}
+
+.ducky-translator-toggle:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.3);
+}
+
+/* Language Flag */
+.ducky-lang-flag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 20px;
+	background: #f0f0f1;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #50575e;
+	text-transform: uppercase;
+	border: 1px solid #dcdcde;
+	flex-shrink: 0;
+}
+
+/* Language Name */
+.ducky-lang-name {
+	flex: 1;
+	text-align: left;
+}
+
+/* Arrow Icon */
+.ducky-lang-arrow {
+	font-size: 10px;
+	color: #2271b1;
+	transition: transform 0.3s ease;
+	flex-shrink: 0;
+}
+
+.ducky-translator-selector.active .ducky-lang-arrow {
+	transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.ducky-translator-dropdown {
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	margin-bottom: 8px;
+	background: #ffffff;
+	border: 2px solid #2271b1;
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+	min-width: 200px;
+	max-height: 300px;
+	overflow-y: auto;
+	animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Languages List */
+.ducky-translator-languages {
+	list-style: none;
+	margin: 0;
+	padding: 5px 0;
+}
+
+.ducky-lang-item {
+	margin: 0;
+	padding: 0;
+}
+
+.ducky-lang-link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 15px;
+	color: #1d2327;
+	text-decoration: none;
+	transition: all 0.2s ease;
+	cursor: pointer;
+}
+
+.ducky-lang-link:hover {
+	background: #f0f6fc;
+	color: #2271b1;
+}
+
+.ducky-lang-item.active .ducky-lang-link {
+	background: #e5f0f9;
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.ducky-lang-item.active .ducky-lang-flag {
+	background: #2271b1;
+	color: #ffffff;
+	border-color: #2271b1;
+}
+
+/* Display Mode: Flags Only */
+.ducky-lang-display-flags .ducky-translator-toggle {
+	min-width: 60px;
+	justify-content: center;
+}
+
+.ducky-lang-display-flags .ducky-lang-link {
+	justify-content: center;
+}
+
+/* Display Mode: Text Only */
+.ducky-lang-display-text .ducky-translator-toggle {
+	min-width: 140px;
+}
+
+.ducky-lang-display-text .ducky-lang-link {
+	justify-content: flex-start;
+}
+
+/* Display Mode: Flags + Text (default) */
+.ducky-lang-display-flags_text .ducky-translator-toggle {
+	min-width: 160px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	#ducky-translator-selector {
+		bottom: 15px;
+		left: 15px;
+		font-size: 13px;
+	}
+	
+	.ducky-translator-toggle {
+		padding: 8px 12px;
+		min-width: 100px;
+	}
+	
+	.ducky-translator-dropdown {
+		min-width: 180px;
+		max-height: 250px;
+	}
+	
+	.ducky-lang-flag {
+		width: 24px;
+		height: 18px;
+		font-size: 10px;
+	}
+}
+
+@media (max-width: 480px) {
+	#ducky-translator-selector {
+		bottom: 10px;
+		left: 10px;
+		font-size: 12px;
+	}
+	
+	.ducky-translator-toggle {
+		padding: 6px 10px;
+		min-width: 80px;
+	}
+	
+	.ducky-translator-dropdown {
+		min-width: 160px;
+	}
+}
+
+/* Scrollbar Styling for Dropdown */
+.ducky-translator-dropdown::-webkit-scrollbar {
+	width: 6px;
+}
+
+.ducky-translator-dropdown::-webkit-scrollbar-track {
+	background: #f1f1f1;
+	border-radius: 3px;
+}
+
+.ducky-translator-dropdown::-webkit-scrollbar-thumb {
+	background: #c1c1c1;
+	border-radius: 3px;
+}
+
+.ducky-translator-dropdown::-webkit-scrollbar-thumb:hover {
+	background: #a8a8a8;
+}
+
